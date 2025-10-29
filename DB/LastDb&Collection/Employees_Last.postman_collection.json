@@ -1,0 +1,2674 @@
+{
+	"info": {
+		"_postman_id": "4508b391-6f6f-4b8a-8540-761ced102f05",
+		"name": "Employees_Last",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Employee",
+			"item": [
+				{
+					"name": "Vacations",
+					"item": [
+						{
+							"name": "Vacations/list/{page}/{limit}",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "928|4tNb4wqcNth6khwfowLxWCqJaLTNnG1C3x69Y4L9",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}api/Vacations/0/10",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Vacations",
+										"0",
+										"10"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "VacationsTypes/list",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "735|RQYMWWkY5oJIMjElYnXPCSvKY1e7txQQYCjoY4kF",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}api/VacationTypes/list",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"VacationTypes",
+										"list"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Vacations/Store",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "928|4tNb4wqcNth6khwfowLxWCqJaLTNnG1C3x69Y4L9",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "date",
+											"value": "2023-05-3",
+											"type": "text"
+										},
+										{
+											"key": "end_date",
+											"value": "2023-05-4",
+											"type": "text"
+										},
+										{
+											"key": "occasion",
+											"value": "test vacation",
+											"type": "text"
+										},
+										{
+											"key": "type",
+											"value": "1",
+											"type": "text"
+										},
+										{
+											"key": "attachment",
+											"type": "file",
+											"src": "/C:/Users/mohammad/Downloads/istockphoto-1161352480-612x612.jpg"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}api/Vacations",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Vacations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Vacations/destroy",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "610|l4nhxEJAEx3jtzEJtd1hmWRYsl6gdT8Yy8fWWBbN",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Vacations/7",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Vacations",
+										"7"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Requests",
+					"item": [
+						{
+							"name": "Requests/list",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}api/Requests?status=0",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Requests"
+									],
+									"query": [
+										{
+											"key": "status",
+											"value": "0"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Requests/Store",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{employee_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"date\": \"2023-04-5\",\r\n    \"end_date\": \"2023-04-5\",\r\n    \"occasion\": \"test data occasion\",\r\n    \"time\" : \"pm\", \r\n    \"hour_number\" : 4\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Requests",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Requests"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Requests/destroy",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "610|l4nhxEJAEx3jtzEJtd1hmWRYsl6gdT8Yy8fWWBbN",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Requests/10",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Requests",
+										"10"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "SalaryOnDemand",
+					"item": [
+						{
+							"name": "SalaryOnDemandRequest/list",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "706|1P43pjTuXSf81CftuWSxwviB55d046gWT3BS8KYN",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "default"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/list-salary-on-demand-requests",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"list-salary-on-demand-requests"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "store",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "703|2PX95w4ivxOGePo4gDhDArPbzRCp94MINpnWVCLh",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"amount\": 2500\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/salary-on-demand",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"salary-on-demand"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Resignations",
+					"item": [
+						{
+							"name": "Resign/store",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "735|RQYMWWkY5oJIMjElYnXPCSvKY1e7txQQYCjoY4kF",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"description\": \"Reason for resign\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{local}}api/resign",
+									"host": [
+										"{{local}}api"
+									],
+									"path": [
+										"resign"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"email\":\"manager@tech.com\", \r\n  \"password\": \"123456\",\r\n  \"longitude\": \"31.2861115\",\r\n  \"latitude\": \"30.1348693\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{server}}api/login",
+							"host": [
+								"{{server}}api"
+							],
+							"path": [
+								"login"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"protocolProfileBehavior": {
+						"disabledSystemHeaders": {
+							"content-length": true,
+							"host": true,
+							"accept": true,
+							"connection": true,
+							"accept-encoding": true,
+							"user-agent": true
+						}
+					},
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "techsexperts.info/api/logout",
+							"host": [
+								"techsexperts",
+								"info"
+							],
+							"path": [
+								"api",
+								"logout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "me",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "741|bADMIs3YMYw61AbCXxL4K4LocGc6hS2jpQASDlZe",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{local}}api/me?latitude=30.1348693&longitude=31.2861115",
+							"host": [
+								"{{local}}api"
+							],
+							"path": [
+								"me"
+							],
+							"query": [
+								{
+									"key": "latitude",
+									"value": "30.1348693"
+								},
+								{
+									"key": "longitude",
+									"value": "31.2861115"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updatePassword",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"current_password\" : \"123456\", \r\n    \"new_password\" : \"19101994\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}api/updatePassword",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"updatePassword"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "resetPassword",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"email\" : \"emp2@techs.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}api/resetPassword",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"resetPassword"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "updateProfile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"name\": \"employee one1\",\r\n    \"dob\": \"1995-01-17\",\r\n    \"gender\": \"Male\",\r\n    \"phone\": \"01015170469\",\r\n    \"address\": \"EL Beheira  / Damnhour\",\r\n    \"email\": \"emp2@techs.com\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}api/updateUser",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"updateUser"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "changeProfile",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "image",
+									"type": "file",
+									"src": "/C:/Users/Abdelkareem/Desktop/kemo.jpg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}api/changeProfile",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"changeProfile"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "chnage/lang",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}api/changeLang/en",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"changeLang",
+								"en"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "newLogout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "741|s82DVeVsmw6wEIecaejB6QDRm2VXds4NF90UkZ5E",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{server}}api/logout",
+							"host": [
+								"{{server}}api"
+							],
+							"path": [
+								"logout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TeamLeader",
+			"item": [
+				{
+					"name": "Vacations",
+					"item": [
+						{
+							"name": "Vacations",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{teamleader_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/EmployeesVacations?status=0&employee_name=Jana",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"EmployeesVacations"
+									],
+									"query": [
+										{
+											"key": "status",
+											"value": "0"
+										},
+										{
+											"key": "employee_name",
+											"value": "Jana"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "EmployeeVacations",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/EmployeeVacations/8",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"EmployeeVacations",
+										"8"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Vacations/Accept",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\" : 8\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Vacations/Reject",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Vacations",
+										"Reject"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Vacations/Reject",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{teamleader_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"id\" : 9\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Vacations/Reject",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Vacations",
+										"Reject"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "EmployeeRequests",
+					"item": [
+						{
+							"name": "Requests",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{teamleader_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/EmployeesRequests?status=1&employee_name=Nahla",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"EmployeesRequests"
+									],
+									"query": [
+										{
+											"key": "status",
+											"value": "1"
+										},
+										{
+											"key": "employee_name",
+											"value": "Nahla"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "EmployeesRequest/{page?}/{limit?}",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/EmployeeRequests/10?status=0",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"EmployeeRequests",
+										"10"
+									],
+									"query": [
+										{
+											"key": "status",
+											"value": "0"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Request/Accept",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "613|3GVdyjB0N8GNz7RBpvid90rUTxLKi5HQNFk8Q1X8",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n   \"id\" : 16\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Requests/Accept",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Requests",
+										"Accept"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Request/Reject",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "613|3GVdyjB0N8GNz7RBpvid90rUTxLKi5HQNFk8Q1X8",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n   \"id\" : 16\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Requests/Accept",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Requests",
+										"Accept"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Bounes",
+					"item": [
+						{
+							"name": "Bonus/list/{page?}/{limit?}",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{teamleader_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}api/Bonus",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Bonus"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Bonus/Create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{teamleader_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"title\": \"Test Bonus\",\r\n    \"days\": 3,\r\n    \"amount\": 10,\r\n    \"employee_id\": 2\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Bonus",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Bonus"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Bonus/Update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{teamleader_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"title\": \"Test Bounes\",\r\n    \"days\": null,\r\n    \"amount\": 1000\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Bonus/4",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Bonus",
+										"4"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Bouns/Delete",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{teamleader_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": " ",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Bonus/4",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Bonus",
+										"4"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Discount",
+					"item": [
+						{
+							"name": "Discount/list/{page?}/{limit?}",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{teamleader_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}api/Discount/0/10",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Discount",
+										"0",
+										"10"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Discount/Create",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{teamleader_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"title\": \"Test Discount\",\r\n  \"days\": 3,\r\n  \"employee_id\": 2\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Discount",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Discount"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Discount/Update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{teamleader_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"title\": \"Test Bounes\",\r\n    \"days\": 2\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Discount/2",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Discount",
+										"2"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Discount/Delete",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{teamleader_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": " ",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Discount/2",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Discount",
+										"2"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "SalaryOnDemand",
+					"item": [
+						{
+							"name": "SalaryOnDemandRequest/list",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "708|uyhb9r7iMBZZseCHRowEOSQPPahhjWpxjDTRl5jz",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "default"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/list-salary-on-demand-requests",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"list-salary-on-demand-requests"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "TeamSalaryOnDemandRequest/list",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "709|tQaFuNMH53FHVKBqek0DsYrylj2zNahobyZR9t9e",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "default"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/list-team-salary-on-demand-requests",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"list-team-salary-on-demand-requests"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "store",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "708|uyhb9r7iMBZZseCHRowEOSQPPahhjWpxjDTRl5jz",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"amount\": 2500\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/salary-on-demand",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"salary-on-demand"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "approveRequest",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "708|uyhb9r7iMBZZseCHRowEOSQPPahhjWpxjDTRl5jz",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"request_id\": 2\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/salary-on-demand/approve",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"salary-on-demand",
+										"approve"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "declineRequest",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "706|1P43pjTuXSf81CftuWSxwviB55d046gWT3BS8KYN",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"request_id\": 2\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/salary-on-demand/decline",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"salary-on-demand",
+										"decline"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Resignations",
+					"item": [
+						{
+							"name": "Resignations/list",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "708|uyhb9r7iMBZZseCHRowEOSQPPahhjWpxjDTRl5jz",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "default"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/list-resignations",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"list-resignations"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Resign/store",
+							"request": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{url}}/api/resign",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"api",
+										"resign"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "ApproveResign",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "711|cX90cmWSi6RsGq1O3HKWLFcSc4Al46gALP5YDoDy",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "default"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n  \"resign_id\":1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/resign/approve",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"resign",
+										"approve"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "MyEmployees",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{teamleader_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{url}}api/MyEmployees",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"MyEmployees"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "SearchEmployees",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{teamleader_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"term\": \"test\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}api/SearchEmployees",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"SearchEmployees"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Attendance",
+			"item": [
+				{
+					"name": "Attendance/CheckIn",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"longitude\": \"30.0686644\",\r\n    \"latitude\": \"31.3379225\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}api/Attendance/checkIn",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"Attendance",
+								"checkIn"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Attendance/List/{page?}/{limit?}",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{employee_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{url}}api/Attendance/list/0/10",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"Attendance",
+								"list",
+								"0",
+								"10"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Attendance/CheckOut",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"longitude\": \"30.0686644\",\r\n    \"latitude\": \"31.3379225\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}api/Attendance/checkout",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"Attendance",
+								"checkout"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getEmployeeAttendance/{employee_id}/{page?}/{limit?}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{teamleader_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "default"
+							}
+						],
+						"url": {
+							"raw": "{{url}}api/EmployeeAttendance/2/0/10",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"EmployeeAttendance",
+								"2",
+								"0",
+								"10"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Report",
+			"item": [
+				{
+					"name": "PayslipEmployeeReport",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": " ",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}api/EmployeePayslipReport",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"EmployeePayslipReport"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Notifications",
+			"item": [
+				{
+					"name": "store Token",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"fcm_token\" : \"\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}api/store-token",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"store-token"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Notifications",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}api/notifications",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"notifications"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "notifications/markRead",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{url}}api/notifications/read/3",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"notifications",
+								"read",
+								"3"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "notifications/store",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "1410|qmm99ze1Asw9ZK9VqJvr3JJi10fhzTW7rMDgoryG",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"title\" : \"test from api 2\", \r\n    \"content\" : \"content from Api 2\",\r\n    \"type\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{local}}api/notifications",
+							"host": [
+								"{{local}}api"
+							],
+							"path": [
+								"notifications"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Meetings",
+			"item": [
+				{
+					"name": "requestMeeting",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "714|Xr0BsozzEgjQU5a51ApFXbcKnpe76vNchow6wYZp",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"location\": \"Room 3\",\r\n  \"date\": \"2023-05-31\",\r\n  \"time\": \"14:30\",\r\n  \"note\": \"\",\r\n  \"purpose\": \"News\",\r\n  \"with\": [7,8,10],\r\n  \"number_of_hours\": 2\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}api/meetings-store",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"meetings-store"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "meetings",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "714|Xr0BsozzEgjQU5a51ApFXbcKnpe76vNchow6wYZp",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"location\": \"Room 3\",\r\n  \"date\": \"2023-05-31\",\r\n  \"time\": \"14:30\",\r\n  \"note\": \"\",\r\n  \"purpose\": \"News\",\r\n  \"with\": [7,8,10]\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}api/meetings",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"meetings"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "HR Manager",
+			"item": [
+				{
+					"name": "getBranches",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{teamleader_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}api/branches",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"branches"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getBranchDepartments/{branchId}",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{teamleader_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}api/departments/1",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"departments",
+								"1"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getRoles",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "762|PWV2vLbDPYQp8XXdR6jI8hD70m2KP6VJamaHybeM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{local}}api/add-employee-roles",
+							"host": [
+								"{{local}}api"
+							],
+							"path": [
+								"add-employee-roles"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "addEmployee",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "901|5EQGp3BsESa3O28SftdVYQMQ0hgNb1Bjl8ifOHdR",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"name\": \"Ali Mahmoud\",\r\n  \"name_ar\": \"على محمود\",\r\n  \"email\": \"alitest@la7.com\",\r\n  \"branch_id\": 1,\r\n  \"department_id\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}api/AddEmployee",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"AddEmployee"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "addEmployeeViaExcel",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "901|5EQGp3BsESa3O28SftdVYQMQ0hgNb1Bjl8ifOHdR",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/C:/Users/mohammad/Desktop/employees-sample-sheet.xlsx"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}api/AddEmployeeExcel",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"AddEmployeeExcel"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getResignations",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "762|PWV2vLbDPYQp8XXdR6jI8hD70m2KP6VJamaHybeM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{local}}api/getResignationsHR",
+							"host": [
+								"{{local}}api"
+							],
+							"path": [
+								"getResignationsHR"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "EndEmployeeResign",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "762|PWV2vLbDPYQp8XXdR6jI8hD70m2KP6VJamaHybeM",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"resignation_id\": 2,\r\n    \"resignation_date\": \"2023-05-30\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{local}}api/end-resignation",
+							"host": [
+								"{{local}}api"
+							],
+							"path": [
+								"end-resignation"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Branch Manager",
+			"item": [
+				{
+					"name": "BranchManagerEmployeesWithSubs",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{teamleader_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}api/BranchManagerEmployeesWithSubs",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"BranchManagerEmployeesWithSubs"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "BranchManagerEmployees",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{teamleader_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}api/BranchManagerEmployees",
+							"host": [
+								"{{url}}api"
+							],
+							"path": [
+								"BranchManagerEmployees"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Operations Manager",
+			"item": [
+				{
+					"name": "ListOperationsEmployees",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "1410|qmm99ze1Asw9ZK9VqJvr3JJi10fhzTW7rMDgoryG",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{local}}api/OperationsManagerEmployees",
+							"host": [
+								"{{local}}api"
+							],
+							"path": [
+								"OperationsManagerEmployees"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Sales Manager",
+			"item": [
+				{
+					"name": "ListSalesEmployees",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "1410|qmm99ze1Asw9ZK9VqJvr3JJi10fhzTW7rMDgoryG",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{local}}api/SalesManagerEmployees",
+							"host": [
+								"{{local}}api"
+							],
+							"path": [
+								"SalesManagerEmployees"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Fitness Manager",
+			"item": [
+				{
+					"name": "ListFitnessEmployees",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "1410|qmm99ze1Asw9ZK9VqJvr3JJi10fhzTW7rMDgoryG",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{local}}api/FitnessManagerEmployees",
+							"host": [
+								"{{local}}api"
+							],
+							"path": [
+								"FitnessManagerEmployees"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "local",
+			"value": "127.0.0.1:8000/",
+			"type": "default"
+		},
+		{
+			"key": "teamleader_token",
+			"value": "896|uruZ1P6mByom0JBW7UDvmqmUtREDqIXTkf18vHZN",
+			"type": "default"
+		},
+		{
+			"key": "employee_token",
+			"value": "897|6He22kPMGigWNYWcp6W4CiUo4kXF8CDKpdt6zFg4",
+			"type": "default"
+		},
+		{
+			"key": "server",
+			"value": "techsexperts.info/",
+			"type": "default"
+		}
+	]
+}

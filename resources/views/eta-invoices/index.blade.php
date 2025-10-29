@@ -1,0 +1,213 @@
+@extends('layouts.admin')
+@section('page-title')
+  {{ __('Manage Invoices') }}
+@endsection
+@push('script-page')
+  <script>
+    function copyToClipboard(element) {
+
+      var copyText = element.id;
+      document.addEventListener('copy', function(e) {
+        e.clipboardData.setData('text/plain', copyText);
+        e.preventDefault();
+      }, true);
+
+      document.execCommand('copy');
+      show_toastr('success', "{{ __('Url copied to clipboard') }}", 'success');
+    }
+  </script>
+@endpush
+
+@section('breadcrumb')
+  <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a></li>
+  <li class="breadcrumb-item">{{ __('Invoice') }}</li>
+@endsection
+
+@section('action-btn')
+  <div class="float-end">
+
+    <!-- Button trigger modal -->
+    <button class="btn btn-primary btn-sm" data-bs-target="#etaInvoiceImport" data-bs-toggle="modal" type="button">
+      {{ __('Invoices Import') }}
+    </button>
+
+    <!-- Modal -->
+    <div aria-hidden="true" aria-labelledby="etaInvoiceImportLabel" class="modal fade" id="etaInvoiceImport" tabindex="-1">
+      <div class="modal-dialog">
+        <form action="{{ route('etaInvoiceImport') }}" enctype="multipart/form-data" method="POST">
+          @csrf
+          <div class="modal-content">
+            <div class="modal-header">
+              <h1 class="modal-title fs-5" id="etaInvoiceImportLabel">{{ __('Invoices Import') }}</h1>
+              <button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+            </div>
+            <div class="modal-body">
+              <div class="row">
+                <div class="col-12 mb-2">
+                  <a class="btn btn-sm btn-primary" data-ajax-popup="false" data-size="lg"
+                    data-title="{{ __('Import Sample') }}" download
+                    href="{{ Storage::url('uploads/sample/invoice-one-import.xlsx') }}"
+                    title="{{ __('Import') }}">@lang('Import Sample')
+                    <i class="ti ti-plus"></i>
+                  </a>
+                </div>
+                <div class="col-12 mb-2">
+                  <label class="form-label" for="invoiceOneImport">{{ __('File') }}</label>
+                  <input class="form-control" id="invoiceOneImport" name="file" required type="file">
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    {{ Form::label('category_id', __('Category'), ['class' => 'form-label']) }}
+                    {{ Form::select('category_id', $category, null, ['class' => 'form-control select', 'required' => 'required']) }}
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <div class="form-group">
+                    {{ Form::label('branch_id', __('Branch'), ['class' => 'form-label']) }}
+                    {{ Form::select('branch_id', $branches, null, ['class' => 'form-control select', 'required' => 'required']) }}
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button class="btn btn-sm btn-secondary" data-bs-dismiss="modal"
+                type="button">{{ __('Close') }}</button>
+              <button class="btn btn-sm btn-primary" type="submit">{{ __('Upload') }}</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+  </div>
+@endsection
+
+@section('content')
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-body table-border-style">
+          <h5></h5>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th> {{ __('Invoice') }}</th>
+                  @if (!\Auth::guard('customer')->check())
+                    <th>{{ __('Customer') }}</th>
+                  @endif
+                  <th>{{ __('Issue Date') }}</th>
+                  <th>{{ __('Due Date') }}</th>
+                  <th>{{ __('Due Amount') }}</th>
+                  <th>{{ __('Status') }}</th>
+                  @if (Gate::check('edit invoice') || Gate::check('delete invoice') || Gate::check('show invoice'))
+                    <th>{{ __('Action') }}</th>
+                  @endif
+                </tr>
+              </thead>
+
+              <tbody>
+                @foreach ($invoices as $invoice)
+                  <tr>
+                    <td class="Id">
+                      <a class="btn btn-outline-primary"
+                        href="#">{{ AUth::user()->invoiceNumberFormat($invoice->invoice_id) }}</a>
+                    </td>
+                    <td> {{ !empty($invoice->customer) ? $invoice->customer->name : '' }} </td>
+                    <td>{{ Auth::user()->dateFormat($invoice->issue_date) }}</td>
+                    <td>
+                      @if ($invoice->due_date < date('Y-m-d'))
+                        <p class="text-danger">
+                          {{ \Auth::user()->dateFormat($invoice->due_date) }}</p>
+                      @else
+                        {{ \Auth::user()->dateFormat($invoice->due_date) }}
+                      @endif
+                    </td>
+                    <td>{{ \Auth::user()->priceFormat($invoice->getDue()) }}</td>
+                    <td>
+                      @if ($invoice->status == 0)
+                        <span
+                          class="status_badge badge bg-secondary p-2 px-3 rounded">{{ __(\App\Models\Invoice::$statues[$invoice->status]) }}</span>
+                      @elseif($invoice->status == 1)
+                        <span
+                          class="status_badge badge bg-warning p-2 px-3 rounded">{{ __(\App\Models\Invoice::$statues[$invoice->status]) }}</span>
+                      @elseif($invoice->status == 2)
+                        <span
+                          class="status_badge badge bg-danger p-2 px-3 rounded">{{ __(\App\Models\Invoice::$statues[$invoice->status]) }}</span>
+                      @elseif($invoice->status == 3)
+                        <span
+                          class="status_badge badge bg-info p-2 px-3 rounded">{{ __(\App\Models\Invoice::$statues[$invoice->status]) }}</span>
+                      @elseif($invoice->status == 4)
+                        <span
+                          class="status_badge badge bg-primary p-2 px-3 rounded">{{ __(\App\Models\Invoice::$statues[$invoice->status]) }}</span>
+                      @endif
+                    </td>
+
+                    @if (Gate::check('edit invoice') || Gate::check('delete invoice') || Gate::check('show invoice'))
+                      <td class="Action">
+                        <span>
+                          @php $invoiceID= Crypt::encrypt($invoice->id); @endphp
+
+                          {{-- @can('show invoice')
+                            @if (\Auth::guard('customer')->check())
+                              <div class="action-btn bg-info ms-2">
+                                <a class="mx-3 btn btn-sm align-items-center" data-bs-toggle="tooltip"
+                                  data-original-title="{{ __('Detail') }}"
+                                  href="{{ route('customer.invoice.show', ['invoice' => \Crypt::encrypt($invoice->id), 'main_type' => request()->query('main_type', 1)]) }}"
+                                  title="{{ __('Show') }} ">
+                                  <i class="ti ti-eye text-white"></i>
+                                </a>
+                              </div>
+                            @else
+                              <div class="action-btn bg-info ms-2">
+                                <a class="mx-3 btn btn-sm align-items-center" data-bs-toggle="tooltip"
+                                  data-original-title="{{ __('Detail') }}"
+                                  href="{{ route('invoice.show', ['invoice' => \Crypt::encrypt($invoice->id), 'main_type' => request()->query('main_type', 1)]) }}"
+                                  title="{{ __('Show') }} ">
+                                  <i class="ti ti-eye text-white"></i>
+                                </a>
+                              </div>
+                            @endif
+                          @endcan
+                          @can('edit invoice')
+                            <div class="action-btn bg-primary ms-2">
+                              <a class="mx-3 btn btn-sm align-items-center" data-bs-toggle="tooltip"
+                                data-original-title="{{ __('Edit') }}"
+                                href="{{ route('invoice.edit', ['invoice' => \Crypt::encrypt($invoice->id), 'main_type' => request()->query('main_type', 1)]) }}"
+                                title="{{ __('Edit') }} ">
+                                <i class="ti ti-pencil text-white"></i>
+                              </a>
+                            </div>
+                          @endcan
+                          @can('delete invoice')
+                            <div class="action-btn bg-danger ms-2">
+                              {!! Form::open([
+                                  'method' => 'DELETE',
+                                  'route' => ['invoice.destroy', ['invoice' => $invoice->id, 'main_type' => request()->query('main_type', 1)]],
+                                  'id' => 'delete-form-' . $invoice->id,
+                              ]) !!}
+                              <a class="mx-3 btn btn-sm align-items-center bs-pass-para " data-bs-toggle="tooltip"
+                                data-confirm-yes="document.getElementById('delete-form-{{ $invoice->id }}').submit();"
+                                data-confirm="{{ __('Are You Sure?') . '|' . __('This action can not be undone. Do you want to continue?') }}"
+                                data-original-title="{{ __('Delete') }}" href="#" title="{{ __('Delete') }}">
+                                <i class="ti ti-trash text-white"></i>
+                              </a>
+                              {!! Form::close() !!}
+                            </div>
+                          @endcan --}}
+                        </span>
+                      </td>
+                    @endif
+                  </tr>
+                @endforeach
+              </tbody>
+            </table>
+          </div>
+          <div class="mt-3">
+            {{ $invoices->links() }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+@endsection

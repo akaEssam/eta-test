@@ -1,0 +1,2050 @@
+{
+	"info": {
+		"_postman_id": "f5976f56-6808-4b49-bdbd-a65899d209f9",
+		"name": "Employee_App_Collection",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "9356114"
+	},
+	"item": [
+		{
+			"name": "Arkan",
+			"item": [
+				{
+					"name": "invoices",
+					"item": [
+						{
+							"name": "get invoices",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "667|bcAtJVFe0XBK3FdIWwrxoIEQSgLzzjUhwS0Mz82D",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/Invoice?page=0&limit=15",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Invoice"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "15"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "store/invoice",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": " {\r\n            \"bill_invoiceid\": 1,\r\n            \"bill_created\": \"2022-11-21T16:02:30.000000Z\",\r\n            \"bill_updated\": \"2022-11-21T16:02:30.000000Z\",\r\n            \"bill_date_sent_to_customer\": null,\r\n            \"bill_clientid\": 4139,\r\n            \"bill_projectid\": null,\r\n            \"bill_subscriptionid\": 14322,\r\n            \"bill_creatorid\": 37,\r\n            \"bill_categoryid\": 4,\r\n            \"bill_date\": \"2022-11-21\",\r\n            \"bill_due_date\": \"2022-11-26\",\r\n            \"bill_subtotal\": \"131.58\",\r\n            \"bill_discount_type\": \"none\",\r\n            \"bill_discount_percentage\": \"0.00\",\r\n            \"bill_discount_amount\": \"0.00\",\r\n            \"bill_amount_before_tax\": \"131.58\",\r\n            \"bill_tax_type\": \"summary\",\r\n            \"bill_tax_total_percentage\": \"14.00\",\r\n            \"bill_tax_total_amount\": \"18.42\",\r\n            \"bill_final_amount\": \"150.00\",\r\n            \"bill_notes\": null,\r\n            \"bill_terms\": null,\r\n            \"bill_status\": \"paid\",\r\n            \"bill_recurring\": \"no\",\r\n            \"bill_recurring_duration\": null,\r\n            \"bill_recurring_period\": null,\r\n            \"bill_recurring_cycles\": null,\r\n            \"bill_recurring_cycles_counter\": null,\r\n            \"bill_recurring_last\": null,\r\n            \"bill_recurring_next\": null,\r\n            \"bill_recurring_child\": \"no\",\r\n            \"bill_recurring_parent_id\": null,\r\n            \"bill_overdue_reminder_sent\": \"no\",\r\n            \"bill_invoice_type\": \"subscription\",\r\n            \"bill_type\": \"invoice\",\r\n            \"bill_visibility\": \"visible\",\r\n            \"bill_cron_status\": \"none\",\r\n            \"bill_cron_date\": null,\r\n            \"plan_id\": 79\r\n        }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Invoice",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Invoice"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update/invoice",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": " {\r\n            \"bill_created\": \"2022-11-21T16:02:30.000000Z\",\r\n            \"bill_updated\": \"2022-11-21T16:02:30.000000Z\",\r\n            \"bill_date_sent_to_customer\": null,\r\n            \"bill_clientid\": 4139,\r\n            \"bill_projectid\": null,\r\n            \"bill_subscriptionid\": 14322,\r\n            \"bill_creatorid\": 37,\r\n            \"bill_categoryid\": 4,\r\n            \"bill_date\": \"2022-11-21\",\r\n            \"bill_due_date\": \"2022-11-26\",\r\n            \"bill_subtotal\": \"131.58\",\r\n            \"bill_discount_type\": \"none\",\r\n            \"bill_discount_percentage\": \"0.00\",\r\n            \"bill_discount_amount\": \"0.00\",\r\n            \"bill_amount_before_tax\": \"131.58\",\r\n            \"bill_tax_type\": \"summary\",\r\n            \"bill_tax_total_percentage\": \"14.00\",\r\n            \"bill_tax_total_amount\": \"18.42\",\r\n            \"bill_final_amount\": \"150.00\",\r\n            \"bill_notes\": \"test updated note\",\r\n            \"bill_terms\": null,\r\n            \"bill_status\": \"paid\",\r\n            \"bill_recurring\": \"no\",\r\n            \"bill_recurring_duration\": null,\r\n            \"bill_recurring_period\": null,\r\n            \"bill_recurring_cycles\": null,\r\n            \"bill_recurring_cycles_counter\": null,\r\n            \"bill_recurring_last\": null,\r\n            \"bill_recurring_next\": null,\r\n            \"bill_recurring_child\": \"no\",\r\n            \"bill_recurring_parent_id\": null,\r\n            \"bill_overdue_reminder_sent\": \"no\",\r\n            \"bill_invoice_type\": \"subscription\",\r\n            \"bill_type\": \"invoice\",\r\n            \"bill_visibility\": \"visible\",\r\n            \"bill_cron_status\": \"none\",\r\n            \"bill_cron_date\": null,\r\n            \"plan_id\": 80\r\n        }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Invoice/1",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Invoice",
+										"1"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "destory/invoice",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Invoice/1",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Invoice",
+										"1"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "packages",
+					"item": [
+						{
+							"name": "get packages",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "",
+										"value": "",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/Package?page=0&limit=15",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Package"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "15"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "store/Package",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"xxxxxxxxxx\",\r\n    \"active\": 1,\r\n    \"type\": \"membership\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Package",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Package"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update/Package",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"zzzz_eeee\",\r\n    \"active\": 1,\r\n    \"type\": \"membership\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Package/7",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Package",
+										"7"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete/Package",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Package/7",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Package",
+										"7"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Plans",
+					"item": [
+						{
+							"name": "store/Plan",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Walk-in2220\",\r\n    \"price\": 600,\r\n    \"duration\": 1,\r\n    \"duration_type\": \"days\",\r\n    \"package_id\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Plan",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Plan"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update/Plan",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Wa22\",\r\n    \"price\": 600,\r\n    \"duration\": 1,\r\n    \"duration_type\": \"days\",\r\n    \"package_id\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Plan/116",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Plan",
+										"116"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete/Package",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Plan/115",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Plan",
+										"115"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get plans",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}api/Plan?page=0&limit=120",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Plan"
+									],
+									"query": [
+										{
+											"key": "page",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "120"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Giza",
+			"item": [
+				{
+					"name": "invoices",
+					"item": [
+						{
+							"name": "get invoices",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/Invoice?branch=giza&page=0&limit=15",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Invoice"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "giza"
+										},
+										{
+											"key": "page",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "15"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "store/invoice",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": " {\r\n            \"bill_invoiceid\": 1,\r\n            \"bill_created\": \"2022-11-21T16:02:30.000000Z\",\r\n            \"bill_updated\": \"2022-11-21T16:02:30.000000Z\",\r\n            \"bill_date_sent_to_customer\": null,\r\n            \"bill_clientid\": 4139,\r\n            \"bill_projectid\": null,\r\n            \"bill_subscriptionid\": 14322,\r\n            \"bill_creatorid\": 37,\r\n            \"bill_categoryid\": 4,\r\n            \"bill_date\": \"2022-11-21\",\r\n            \"bill_due_date\": \"2022-11-26\",\r\n            \"bill_subtotal\": \"131.58\",\r\n            \"bill_discount_type\": \"none\",\r\n            \"bill_discount_percentage\": \"0.00\",\r\n            \"bill_discount_amount\": \"0.00\",\r\n            \"bill_amount_before_tax\": \"131.58\",\r\n            \"bill_tax_type\": \"summary\",\r\n            \"bill_tax_total_percentage\": \"14.00\",\r\n            \"bill_tax_total_amount\": \"18.42\",\r\n            \"bill_final_amount\": \"150.00\",\r\n            \"bill_notes\": null,\r\n            \"bill_terms\": null,\r\n            \"bill_status\": \"paid\",\r\n            \"bill_recurring\": \"no\",\r\n            \"bill_recurring_duration\": null,\r\n            \"bill_recurring_period\": null,\r\n            \"bill_recurring_cycles\": null,\r\n            \"bill_recurring_cycles_counter\": null,\r\n            \"bill_recurring_last\": null,\r\n            \"bill_recurring_next\": null,\r\n            \"bill_recurring_child\": \"no\",\r\n            \"bill_recurring_parent_id\": null,\r\n            \"bill_overdue_reminder_sent\": \"no\",\r\n            \"bill_invoice_type\": \"subscription\",\r\n            \"bill_type\": \"invoice\",\r\n            \"bill_visibility\": \"visible\",\r\n            \"bill_cron_status\": \"none\",\r\n            \"bill_cron_date\": null,\r\n            \"plan_id\": 79\r\n        }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Invoice?branch=giza",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Invoice"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "giza"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update/invoice",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": " {\r\n            \"bill_created\": \"2022-11-21T16:02:30.000000Z\",\r\n            \"bill_updated\": \"2022-11-21T16:02:30.000000Z\",\r\n            \"bill_date_sent_to_customer\": \"2023/1/23\",\r\n            \"bill_clientid\": 4139,\r\n            \"bill_projectid\": 20130299,\r\n            \"bill_subscriptionid\": 14322,\r\n            \"bill_creatorid\": 37,\r\n            \"bill_categoryid\": 4,\r\n            \"bill_date\": \"2022-11-21\",\r\n            \"bill_due_date\": \"2022-11-26\",\r\n            \"bill_subtotal\": \"131.58\",\r\n            \"bill_discount_type\": \"none\",\r\n            \"bill_discount_percentage\": \"0.00\",\r\n            \"bill_discount_amount\": \"0.00\",\r\n            \"bill_amount_before_tax\": \"131.58\",\r\n            \"bill_tax_type\": \"summary\",\r\n            \"bill_tax_total_percentage\": \"14.00\",\r\n            \"bill_tax_total_amount\": \"18.42\",\r\n            \"bill_final_amount\": \"150.00\",\r\n            \"bill_notes\": \"test updated note\",\r\n            \"bill_terms\": null,\r\n            \"bill_status\": \"paid\",\r\n            \"bill_recurring\": \"no\",\r\n            \"bill_recurring_duration\": null,\r\n            \"bill_recurring_period\": null,\r\n            \"bill_recurring_cycles\": null,\r\n            \"bill_recurring_cycles_counter\": null,\r\n            \"bill_recurring_last\": null,\r\n            \"bill_recurring_next\": null,\r\n            \"bill_recurring_child\": \"no\",\r\n            \"bill_recurring_parent_id\": null,\r\n            \"bill_overdue_reminder_sent\": \"no\",\r\n            \"bill_invoice_type\": \"subscription\",\r\n            \"bill_type\": \"invoice\",\r\n            \"bill_visibility\": \"visible\",\r\n            \"bill_cron_status\": \"none\",\r\n            \"bill_cron_date\": null,\r\n            \"plan_id\": 80\r\n        }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Invoice/1?branch=giza",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Invoice",
+										"1"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "giza"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "destory/invoice",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Invoice/1?branch=giza",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Invoice",
+										"1"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "giza"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "packages",
+					"item": [
+						{
+							"name": "get packages",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "",
+										"value": "",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/Package?branch=giza&page=0&limit=15",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Package"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "giza"
+										},
+										{
+											"key": "page",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "15"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "store/Package",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"yycckkfny\",\r\n    \"active\": 1,\r\n    \"type\": \"membership\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Package?branch=giza",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Package"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "giza"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update/Package",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"zzzz_eeee_updated\",\r\n    \"active\": 1,\r\n    \"type\": \"membership\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Package/1?branch=giza",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Package",
+										"1"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "giza"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete/Package",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Package/1?branch=giza",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Package",
+										"1"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "giza"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Plans",
+					"item": [
+						{
+							"name": "store/Plan",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Walk-in2220\",\r\n    \"price\": 600,\r\n    \"duration\": 1,\r\n    \"duration_type\": \"days\",\r\n    \"package_id\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Plan?branch=giza",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Plan"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "giza"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update/Plan",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Wa22_giza\",\r\n    \"price\": 600,\r\n    \"duration\": 1,\r\n    \"duration_type\": \"days\",\r\n    \"package_id\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Plan/1?branch=giza",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Plan",
+										"1"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "giza"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete/Package",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Plan/2?branch=giza",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Plan",
+										"2"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "giza"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get plans",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}api/Plan?branch=giza&page=0&limit=15",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Plan"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "giza"
+										},
+										{
+											"key": "page",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "15"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "DownTown",
+			"item": [
+				{
+					"name": "invoices",
+					"item": [
+						{
+							"name": "get invoices",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/Invoice?branch=downTown&page=0&limit=15",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Invoice"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "downTown"
+										},
+										{
+											"key": "page",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "15"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "store/invoice",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": " {\r\n            \"bill_invoiceid\": 1,\r\n            \"bill_created\": \"2022-11-21T16:02:30.000000Z\",\r\n            \"bill_updated\": \"2022-11-21T16:02:30.000000Z\",\r\n            \"bill_date_sent_to_customer\": null,\r\n            \"bill_clientid\": 4139,\r\n            \"bill_projectid\": null,\r\n            \"bill_subscriptionid\": 14322,\r\n            \"bill_creatorid\": 37,\r\n            \"bill_categoryid\": 4,\r\n            \"bill_date\": \"2022-11-21\",\r\n            \"bill_due_date\": \"2022-11-26\",\r\n            \"bill_subtotal\": \"131.58\",\r\n            \"bill_discount_type\": \"none\",\r\n            \"bill_discount_percentage\": \"0.00\",\r\n            \"bill_discount_amount\": \"0.00\",\r\n            \"bill_amount_before_tax\": \"131.58\",\r\n            \"bill_tax_type\": \"summary\",\r\n            \"bill_tax_total_percentage\": \"14.00\",\r\n            \"bill_tax_total_amount\": \"18.42\",\r\n            \"bill_final_amount\": \"150.00\",\r\n            \"bill_notes\": null,\r\n            \"bill_terms\": null,\r\n            \"bill_status\": \"paid\",\r\n            \"bill_recurring\": \"no\",\r\n            \"bill_recurring_duration\": null,\r\n            \"bill_recurring_period\": null,\r\n            \"bill_recurring_cycles\": null,\r\n            \"bill_recurring_cycles_counter\": null,\r\n            \"bill_recurring_last\": null,\r\n            \"bill_recurring_next\": null,\r\n            \"bill_recurring_child\": \"no\",\r\n            \"bill_recurring_parent_id\": null,\r\n            \"bill_overdue_reminder_sent\": \"no\",\r\n            \"bill_invoice_type\": \"subscription\",\r\n            \"bill_type\": \"invoice\",\r\n            \"bill_visibility\": \"visible\",\r\n            \"bill_cron_status\": \"none\",\r\n            \"bill_cron_date\": null,\r\n            \"plan_id\": 79\r\n        }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Invoice?branch=downTown",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Invoice"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "downTown"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update/invoice",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": " {\r\n            \"bill_created\": \"2022-11-21T16:02:30.000000Z\",\r\n            \"bill_updated\": \"2022-11-21T16:02:30.000000Z\",\r\n            \"bill_date_sent_to_customer\": \"2023/1/23\",\r\n            \"bill_clientid\": 4139,\r\n            \"bill_projectid\": 2012,\r\n            \"bill_subscriptionid\": 14322,\r\n            \"bill_creatorid\": 37,\r\n            \"bill_categoryid\": 4,\r\n            \"bill_date\": \"2022-11-21\",\r\n            \"bill_due_date\": \"2022-11-26\",\r\n            \"bill_subtotal\": \"131.58\",\r\n            \"bill_discount_type\": \"none\",\r\n            \"bill_discount_percentage\": \"0.00\",\r\n            \"bill_discount_amount\": \"0.00\",\r\n            \"bill_amount_before_tax\": \"131.58\",\r\n            \"bill_tax_type\": \"summary\",\r\n            \"bill_tax_total_percentage\": \"14.00\",\r\n            \"bill_tax_total_amount\": \"18.42\",\r\n            \"bill_final_amount\": \"150.00\",\r\n            \"bill_notes\": \"test updated note\",\r\n            \"bill_terms\": null,\r\n            \"bill_status\": \"paid\",\r\n            \"bill_recurring\": \"no\",\r\n            \"bill_recurring_duration\": null,\r\n            \"bill_recurring_period\": null,\r\n            \"bill_recurring_cycles\": null,\r\n            \"bill_recurring_cycles_counter\": null,\r\n            \"bill_recurring_last\": null,\r\n            \"bill_recurring_next\": null,\r\n            \"bill_recurring_child\": \"no\",\r\n            \"bill_recurring_parent_id\": null,\r\n            \"bill_overdue_reminder_sent\": \"no\",\r\n            \"bill_invoice_type\": \"subscription\",\r\n            \"bill_type\": \"invoice\",\r\n            \"bill_visibility\": \"visible\",\r\n            \"bill_cron_status\": \"none\",\r\n            \"bill_cron_date\": null,\r\n            \"plan_id\": 80\r\n        }",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Invoice/1?branch=downTown",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Invoice",
+										"1"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										},
+										{
+											"key": "branch",
+											"value": "downTown"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "destory/invoice",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Invoice/1?branch=downTown",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Invoice",
+										"1"
+									],
+									"query": [
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										},
+										{
+											"key": "branch",
+											"value": "downTown"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "packages",
+					"item": [
+						{
+							"name": "get packages",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [
+									{
+										"key": "",
+										"value": "",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{url}}api/Package?branch=downTown&page=0&limit=15",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Package"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "downTown"
+										},
+										{
+											"key": "page",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "15"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "store/Package",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"yyy\",\r\n    \"active\": 1,\r\n    \"type\": \"membership\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Package?branch=downTown",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Package"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "downTown"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update/Package",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"zzzz_eeee-downTown\",\r\n    \"active\": 1,\r\n    \"type\": \"membership\"\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Package/1?branch=downTown",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Package",
+										"1"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "downTown"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete/Package",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Package/2?branch=downTown",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Package",
+										"2"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "downTown"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Plans",
+					"item": [
+						{
+							"name": "store/Plan",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Walk-in2220\",\r\n    \"price\": 600,\r\n    \"duration\": 1,\r\n    \"duration_type\": \"days\",\r\n    \"package_id\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Plan?branch=downTown",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Plan"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "downTown"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "update/Plan",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "PUT",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\r\n    \"name\": \"Wa22_downTown\",\r\n    \"price\": 600,\r\n    \"duration\": 1,\r\n    \"duration_type\": \"days\",\r\n    \"package_id\": 1\r\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Plan/1?branch=downTown",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Plan",
+										"1"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "downTown"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "delete/Package",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "DELETE",
+								"header": [
+									{
+										"key": "Accept",
+										"value": "application/json",
+										"type": "text"
+									},
+									{
+										"key": "",
+										"value": "",
+										"type": "text",
+										"disabled": true
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}api/Plan/1?branch=downTown",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Plan",
+										"1"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "downTown"
+										},
+										{
+											"key": "",
+											"value": null,
+											"disabled": true
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "get plans",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "1|uzljVBxTNErwQDUB61QcNfLZ4YeFfKNDQFkvy0yj",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{url}}api/Plan?branch=downTown&page=0&limit=15",
+									"host": [
+										"{{url}}api"
+									],
+									"path": [
+										"Plan"
+									],
+									"query": [
+										{
+											"key": "branch",
+											"value": "downTown"
+										},
+										{
+											"key": "page",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "15"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Accept",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\":\"emp2@techs.com\", \r\n    \"password\":\"InfQ9R2GUs\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}api/login",
+					"host": [
+						"{{url}}api"
+					],
+					"path": [
+						"login"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

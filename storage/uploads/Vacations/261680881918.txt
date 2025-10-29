@@ -1,0 +1,60 @@
+el 8yab youm b 2
+=============================================================
+discount => cutting days
+sal=> net salary
+total salary
+requests => Attendence Req
+vacation requests
+-----------------------------------------------------
+permission
+number of hours 1=> 4
+totol per month 4 hours
+early or late attend
+-------------------------------------------------------
+hr only 2 days other 1 day
+------------------------------------------------------
+part time => days per week or per day hour (after 3 months vacation only unpaid only public holiday)
+--------------------------------------------------
+flag=> 1 or 0 => less than 3 months
+-------------------------------------------------------
+1 hour = 1.5 hour over time(rate => 30)
+----------------------------------------------------------------------------------
+
+
+
+vacation type
+annual leave => 21 per year  (MAX 5 DAYS PER MONTH) FROM DAY OF START (2*num of months) from tommorrow
+emergency => 6 from 21of annual with max 6 on day only
+sick => 1 month paid - PAPER
+merrige => 14 days paid 
+mitrenty leave => 1 month paid for females only 
+unpaid leave => max 5 days mtwasel or 20 motkt3PER YEAR
+petrenety leave=>  1 day for males only  paid
+military service => unpaid , end date , paper estd3a
+comencitry leave => 15 days from hr
+-------------------------------------------------------
+FIRST 3 MONTHS ONLY UPAID, PETR, MITRENT
+-------------------------------------------------------
+OUTDOOR MEETING=> DATE = NUM OF HOURS WITH MAX 8 HOURS, FROM , LOCATION, PURPOSE OF MEETING, NOTES(OPTIONAL)
+-------------------------------------------------------
+salary on demand (number less than 50%)from 15 days
+-------------------------------------------------------
+Top management=> vacations only=> select req access (3 levels )
+
+emp=> direct = > fr3
+
+hr=> ameen
+any other => kareem 3ezz
+-------------------------------------------------------
+leave type=> disable
+==============================================================
+vacation => reason days for all
+=-------------------------------------------------------------------------------------------------------
+
+
+
+    id , title ,  
+
+
+
+

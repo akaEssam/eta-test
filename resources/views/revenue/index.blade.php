@@ -1,0 +1,190 @@
+@extends('layouts.admin')
+@section('page-title')
+  {{ __('Manage Revenues') }}
+@endsection
+
+@section('breadcrumb')
+  <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a></li>
+  <li class="breadcrumb-item">{{ __('Revenue') }}</li>
+@endsection
+
+@section('action-btn')
+  <div class="float-end">
+
+    @can('create revenue')
+      <a class="btn btn-sm btn-primary" data-ajax-popup="true" data-bs-toggle="tooltip" data-size="lg"
+        data-title="{{ __('Create New Revenue') }}" data-url="{{ route('revenue.create') }}" href="#"
+        title="{{ __('Create') }}">
+        <i class="ti ti-plus"></i>
+      </a>
+    @endcan
+
+  </div>
+@endsection
+
+@section('content')
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="mt-2 " id="multiCollapseExample1">
+        <div class="card">
+          <div class="card-body">
+            {{ Form::open(['route' => ['revenue.index'], 'method' => 'GET', 'id' => 'revenue_form']) }}
+            <div class="row align-items-center justify-content-end">
+              <div class="col-xl-10">
+                <div class="row">
+
+                  <div class="col-3">
+                    {{ Form::label('date', __('Date'), ['class' => 'form-label']) }}
+                    {{ Form::text('date', isset($_GET['date']) ? $_GET['date'] : null, ['class' => 'form-control month-btn', 'id' => 'pc-daterangepicker-1', 'readonly']) }}
+
+                  </div>
+
+                  <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12 month">
+                    <div class="btn-box">
+                      {{ Form::label('account', __('Account'), ['class' => 'form-label']) }}
+                      {{ Form::select('account', $account, isset($_GET['account']) ? $_GET['account'] : '', ['class' => 'form-control select']) }}
+                    </div>
+                  </div>
+                  <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12 date">
+                    <div class="btn-box">
+                      {{ Form::label('customer', __('Customer'), ['class' => 'form-label']) }}
+                      {{ Form::select('customer', $customer, isset($_GET['customer']) ? $_GET['customer'] : '', ['class' => 'form-control select']) }}
+                    </div>
+                  </div>
+
+                  <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
+                    <div class="btn-box">
+                      {{ Form::label('category', __('Category'), ['class' => 'form-label']) }}
+                      {{ Form::select('category', $category, isset($_GET['category']) ? $_GET['category'] : '', ['class' => 'form-control select']) }}
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+              <div class="col-auto mt-4">
+                <div class="row">
+                  <div class="col-auto">
+
+                    <a class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-original-title="{{ __('apply') }}"
+                      href="#" onclick="document.getElementById('revenue_form').submit(); return false;"
+                      title="{{ __('Apply') }}">
+                      <span class="btn-inner--icon"><i class="ti ti-search"></i></span>
+                    </a>
+
+                    <a class="btn btn-sm btn-danger " data-bs-toggle="tooltip" data-original-title="{{ __('Reset') }}"
+                      href="{{ route('revenue.index') }}" title="{{ __('Reset') }}">
+                      <span class="btn-inner--icon"><i class="ti ti-trash-off text-white-off "></i></span>
+                    </a>
+
+                  </div>
+
+                </div>
+              </div>
+            </div>
+          </div>
+          {{ Form::close() }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-body table-border-style mt-2">
+          <h5></h5>
+          <div class="table-responsive">
+            <table class="table datatable">
+              <thead>
+                <tr>
+                  <th> {{ __('Date') }}</th>
+                  <th> {{ __('Amount') }}</th>
+                  <th> {{ __('Account') }}</th>
+                  <th> {{ __('Customer') }}</th>
+                  <th> {{ __('Category') }}</th>
+                  <th> {{ __('Reference') }}</th>
+                  <th> {{ __('Description') }}</th>
+                  <th>{{ __('Payment Receipt') }}</th>
+                  <th>{{ __('Branch') }}</th>
+
+                  @if (Gate::check('edit revenue') || Gate::check('delete revenue'))
+                    <th width="10%"> {{ __('Action') }}</th>
+                  @endif
+                </tr>
+              </thead>
+              <tbody>
+                @php
+                  $revenuepath = \App\Models\Utility::get_file('uploads/revenue');
+                @endphp
+                @foreach ($revenues as $revenue)
+                  <tr class="font-style">
+                    <td>{{ Auth::user()->dateFormat($revenue->date) }}</td>
+                    <td>{{ Auth::user()->priceFormat($revenue->amount) }}</td>
+                    <td>
+                      {{ !empty($revenue->bankAccount) ? $revenue->bankAccount->bank_name . ' ' . $revenue->bankAccount->holder_name : '' }}
+                    </td>
+                    <td>{{ !empty($revenue->customer) ? $revenue->customer->name : '-' }}</td>
+                    <td>{{ !empty($revenue->category) ? $revenue->category->name : '-' }}</td>
+                    <td>{{ !empty($revenue->reference) ? $revenue->reference : '-' }}</td>
+                    <td>{{ !empty($revenue->description) ? $revenue->description : '-' }}</td>
+                    <td>
+                      @if (!empty($revenue->add_receipt))
+                        <a class="action-btn bg-primary ms-2 btn btn-sm align-items-center" download=""
+                          href="{{ $revenuepath . '/' . $revenue->add_receipt }}">
+                          <i class="ti ti-download text-white"></i>
+                        </a>
+                        <a class="action-btn bg-secondary ms-2 mx-3 btn btn-sm align-items-center"
+                          data-bs-toggle="tooltip" href="{{ $revenuepath . '/' . $revenue->add_receipt }}"
+                          target="_blank" title="{{ __('Download') }}"><span class="btn-inner--icon"><i
+                              class="ti ti-crosshair text-white"></i></span></a>
+                      @else
+                        -
+                      @endif
+
+                    </td>
+                    <td>{{ $revenue->branchs->name ?? '' }}</td>
+                    @if (Gate::check('edit revenue') || Gate::check('delete revenue'))
+                      <td class="Action">
+                        <span>
+                          @can('edit revenue')
+                            <div class="action-btn bg-primary ms-2">
+                              <a class="mx-3 btn btn-sm align-items-center" data-ajax-popup="true" data-bs-toggle="tooltip"
+                                data-original-title="{{ __('Edit') }}" data-size="lg"
+                                data-url="{{ route('revenue.edit', $revenue->id) }}" href="#"
+                                title="{{ __('Edit') }}" title="{{ __('Edit') }}">
+                                <i class="ti ti-pencil text-white"></i>
+                              </a>
+                            </div>
+                          @endcan
+                          @can('delete revenue')
+                            <div class="action-btn bg-danger ms-2">
+                              {!! Form::open([
+                                  'method' => 'DELETE',
+                                  'route' => ['revenue.destroy', $revenue->id],
+                                  'class' => 'delete-form-btn',
+                                  'id' => 'delete-form-' . $revenue->id,
+                              ]) !!}
+
+                              <a class="mx-3 btn btn-sm align-items-center bs-pass-para" data-bs-toggle="tooltip"
+                                data-confirm-yes="document.getElementById('delete-form-{{ $revenue->id }}').submit();"
+                                data-confirm="{{ __('Are You Sure?') . '|' . __('This action can not be undone. Do you want to continue?') }}"
+                                data-original-title="{{ __('Delete') }}" href="#" title="{{ __('Delete') }}">
+                                <i class="ti ti-trash text-white"></i>
+                              </a>
+                              {!! Form::close() !!}
+                            </div>
+                          @endcan
+                        </span>
+                      </td>
+                    @endif
+                  </tr>
+                @endforeach
+
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+@endsection

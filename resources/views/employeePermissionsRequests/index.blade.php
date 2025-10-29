@@ -1,0 +1,202 @@
+@extends('layouts.admin')
+
+@section('page-title')
+  {{ __('Manage Employee Requests') }}
+@endsection
+@section('breadcrumb')
+  <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">{{ __('Dashboard') }}</a></li>
+  <li class="breadcrumb-item">{{ __('Employee Requests') }}</li>
+@endsection
+
+@section('action-btn')
+  @can('create Employee Requests')
+    <div class="float-end">
+      {{--        <a class="btn btn-sm btn-primary" data-bs-toggle="collapse" href="#multiCollapseExample1" role="button" aria-expanded="false" aria-controls="multiCollapseExample1" data-bs-toggle="tooltip" title="{{__('Filter')}}"> --}}
+      {{--            <i class="ti ti-filter"></i> --}}
+      {{--        </a> --}}
+
+      <a class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-original-title="{{ __('Calender View') }}"
+        href="{{ route('requests.calender') }}" title="{{ __('Calender View') }}">
+        <i class="ti ti-calendar"></i>
+      </a>
+
+      <a class="btn btn-sm btn-primary" data-ajax-popup="true" data-bs-toggle="tooltip" data-size="lg"
+        data-title="{{ __('Create New Employee Requests') }}"
+        data-url="{{ route('requests.Employee-Permissions-Requests.create') }}" href="#" title="{{ __('Create') }}">
+        <i class="ti ti-plus"></i>
+      </a>
+    </div>
+  @endcan
+@endsection
+
+@section('content')
+  @can('create Employee Requests')
+    <div class="row">
+      <div class="col-sm-12">
+        <div class=" mt-2 " id="multiCollapseExample1">
+          <div class="card">
+            <div class="card-body">
+              {{ Form::open(['route' => ['requests.calender'], 'method' => 'get', 'id' => 'Employee_Requests_filter']) }}
+              <div class="row align-items-center justify-content-end">
+                <div class="col-xl-10">
+                  <div class="row">
+
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
+                      <div class="btn-box">
+                      </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
+                      <div class="btn-box">
+                      </div>
+                    </div>
+
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
+                      <div class="btn-box">
+                        {{ Form::label('start_date', __('Start Date'), ['class' => 'form-label']) }}
+                        {{ Form::date('start_date', isset($_GET['start_date']) ? $_GET['start_date'] : '', ['class' => 'month-btn form-control']) }}
+                      </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-3 col-md-6 col-sm-12 col-12">
+                      <div class="btn-box">
+                        {{ Form::label('end_date', __('End Date'), ['class' => 'form-label']) }}
+                        {{ Form::date('end_date', isset($_GET['end_date']) ? $_GET['end_date'] : '', ['class' => 'month-btn form-control ']) }}
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+                <div class="col-auto">
+                  <div class="row">
+                    <div class="col-auto mt-4">
+
+                      <a class="btn btn-sm btn-primary" data-bs-toggle="tooltip" data-original-title="{{ __('apply') }}"
+                        href="#" onclick="document.getElementById('Employee_Requests_filter').submit(); return false;"
+                        title="{{ __('Apply') }}">
+                        <span class="btn-inner--icon"><i class="ti ti-search"></i></span>
+                      </a>
+
+                      <a class="btn btn-sm btn-danger " data-bs-toggle="tooltip" data-original-title="{{ __('Reset') }}"
+                        href="{{ route('requests.calender') }}" title="{{ __('Reset') }}">
+                        <span class="btn-inner--icon"><i class="ti ti-trash-off text-white-off "></i></span>
+                      </a>
+
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+            </div>
+            {{ Form::close() }}
+          </div>
+        </div>
+      </div>
+    </div>
+  @endcan
+
+  <div class="row mt-1">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-body table-border-style">
+          <div class="table-responsive">
+            <table class="table datatable">
+              <thead>
+                <tr>
+
+                  <th>{{ __('Occasion') }}</th>
+                  <th>{{ __('Start Date') }}</th>
+                  <th>{{ __('End Date') }}</th>
+                  <th>{{ __('Request Owner') }}</th>
+                  <th>{{ __('Request Status') }}</th>
+                  <th>{{ __('Approved By') }}</th>
+                  @if (Gate::check('accept Employee Requests'))
+                    <th>{{ __('Change Employee Requestss Status') }}</th>
+                  @endif
+                  @if (Gate::check('edit Employee Requests') || Gate::check('delete Employee Requests'))
+                    <th>{{ __('Action') }}</th>
+                  @endif
+                </tr>
+              </thead>
+              <tbody class="font-style">
+                @foreach ($requests as $request)
+                  <tr>
+
+                    <td>{{ $request->occasion }}</td>
+                    <td>{{ \Auth::user()->dateFormat($request->date) }}</td>
+                    <td>{{ \Auth::user()->dateFormat($request->end_date) }}</td>
+                    <td>{{ $request->creator->name }}</td>
+                    <td>
+                      @php
+                        if ($request->approved_by > 0) {
+                            echo $request->status == 0 ? __('Declined') : __('Approved');
+                        } else {
+                            echo __('Pending');
+                        }
+                      @endphp
+
+                    </td>
+                    <td>{{ $request->approved->name }}</td>
+
+                    @if (Gate::check('accept Employee Requests'))
+                      <td class="Action">
+                        <span>
+                          @can('accept Employee Requests')
+                            <div class="action-btn bg-primary ms-2">
+
+                              <a class="mx-3 btn btn-sm align-items-center" data-bs-toggle="tooltip"
+                                data-original-title="{{ __('Change Status') }}"
+                                data-title="{{ __('Accept Employee Requests') }}"
+                                href="{{ route('RequestsAccept', $request->id) }}" title="{{ __('Change Status') }}">
+                                <i class="ti ti-pencil text-white"></i>
+                              </a>
+                            </div>
+                          @endcan
+                        </span>
+                      </td>
+                    @endif
+
+                    @if (Gate::check('edit Employee Requests') || Gate::check('delete Employee Requests'))
+                      <td class="Action">
+                        <span>
+
+                          @can('edit Employee Requests')
+                            <div class="action-btn bg-primary ms-2">
+
+                              <a class="mx-3 btn btn-sm align-items-center" data-ajax-popup="true" data-bs-toggle="tooltip"
+                                data-original-title="{{ __('Edit') }}" data-title="{{ __('Edit Employee Requests') }}"
+                                data-url="{{ route('requests.Employee-Permissions-Requests.edit', $request->id) }}"
+                                href="#" title="{{ __('Edit') }}">
+                                <i class="ti ti-pencil text-white"></i>
+                              </a>
+                            </div>
+                          @endcan
+                          @can('delete Employee Requests')
+                            <div class="action-btn bg-danger ms-2">
+
+                              {!! Form::open([
+                                  'method' => 'DELETE',
+                                  'route' => ['requests.Employee-Permissions-Requests.destroy', $request->id],
+                                  'id' => 'delete-form-' . $request->id,
+                              ]) !!}
+
+                              <a class="mx-3 btn btn-sm align-items-center bs-pass-para" data-bs-toggle="tooltip"
+                                data-confirm-yes="document.getElementById('delete-form-{{ $request->id }}').submit();"
+                                data-confirm="{{ __('Are You Sure?') . '|' . __('This action can not be undone. Do you want to continue?') }}"
+                                data-original-title="{{ __('Delete') }}" href="#" title="{{ __('Delete') }}">
+                                <i class="ti ti-trash text-white"></i>
+                              </a>
+                              {!! Form::close() !!}
+                            </div>
+                          @endcan
+                        </span>
+                      </td>
+                    @endif
+                  </tr>
+                @endforeach
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+@endsection
