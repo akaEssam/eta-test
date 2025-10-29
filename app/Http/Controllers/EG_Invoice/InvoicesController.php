@@ -24,7 +24,7 @@ class InvoicesController extends Controller
 {
 
 
-    public function __construct($table, private $baseUrl = null, private $settings = null)
+    public function __construct($table = 'invoice_settings', private $baseUrl = null, private $settings = null)
     {
         $this->baseUrl = 'https://api.preprod.invoicing.eta.gov.eg';
         $this->settings = DB::table($table)->pluck('value', 'key')->toArray();
@@ -1162,5 +1162,107 @@ class InvoicesController extends Controller
         }
 
         return ['status' => true, 'data' => $response->json()];
+    }
+
+    public function sendInvoice()
+    {
+
+        $issuer = [
+            "address" => [
+                "branchID" => "0",
+                "country" =>  "EG",
+                "governate" => $this->settings['governate'] ?? "Cairo",
+                "regionCity" => $this->settings['regionCity'] ?? "Nasr City",
+                "street" => $this->settings['street'] ?? "Al Nasr Rd.",
+                "buildingNumber" => $this->settings['buildingNumber'] ?? "10",
+                "postalCode" => $this->settings['postalCode'] ?? "68030",
+                "floor" => $this->settings['floor'] ?? "7",
+                "room" => $this->settings['room'] ?? "709",
+                "landmark" => $this->settings['landmark'] ?? "Akher Sa aa ",
+                "additionalInformation" => $this->settings['additionalInformation'] ?? "May Buldings",
+            ],
+            "type" => "B",
+            "id" => $this->settings['tax_register'] ?? "652785662",
+            "name" => $this->settings['title'] ?? "تيكس اكسبرت للبرمجيات",
+        ];
+
+
+        $receiver = [
+
+            "id" => "29805151234567",
+            "type" => "P",
+            "name" => $data['user_name'] ?? "Individual Customer",
+            "address" => [
+                "room" => "",
+                "floor" => "",
+                "street" => "",
+                "country" => "EG",
+                "landmark" => "",
+                "governate" => "Egypt",
+                "postalCode" => "68030",
+                "regionCity" => "",
+                "buildingNumber" => "",
+                "additionalInformation" => ""
+            ]
+        ];
+
+
+        // Normalize invoice date
+        $date = new \DateTime(date('Y-m-d'));
+        $utcNow = new \DateTime('now', new \DateTimeZone('UTC'));
+
+        // If invoice date is in the future, use current UTC time
+        if ($date > $utcNow) {
+            $date = $utcNow;
+        }
+
+        $dateTimeIssued = $date->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z');
+
+        // Invoice lines
+        $amount = floatval(100);
+        $tax = floatval(0);
+        $discount = floatval(0);
+        $total = floatval(100);
+
+        $document = new Document();
+        $document->setIssuer($issuer)
+            ->setReceiver($receiver)
+            ->setDateTimeIssued($dateTimeIssued);
+        $document->setPurchaseOrderReference(\Str::random(6));
+
+        $invoiceLine = new DocumentInvoiceLine();
+        $invoiceLine->setDescription($data['service'] ?? "Service Item")
+            ->setInternalCode($data['internal_code'] ?? "10000030")
+            ->setItemType($this->settings['product_type'] ??  'EGS')
+            ->setItemCode($data['product_code'] ?? ($this->settings['product_code'] ??  'EG-100000053-10015'))
+            ->setUnitType('KGM')
+            ->setQuantity(1)
+            ->setUnitValue('EGP', $amount)
+            ->setDiscount($discount, ($discount > 0 ? round(($discount / $amount) * 100, 2) : 0))
+            ->setTaxableItems('T1', $tax, ($tax > 0 ? 14 : 0), 'V001')
+            ->setItemsDiscount(0)
+            ->setTotal();
+
+        $document->setInvoiceLine($invoiceLine);
+
+        $document->setInternalID("INV-" . "ABC" . "-" . time())->setTaxpayerActivityCode('6209')->calculate();
+
+
+        return view('invoices', compact('document'));
+        // if (isset($_POST['signature'])) {
+        //     $document->setSignatures(
+        //         [
+        //             [
+        //                 'signatureType' => 'I',
+        //                 'value' => $_POST['signature']
+        //             ]
+        //         ]
+        //     );
+
+        //     $invoice = new ETAInvoice($config['client_id'], $config['client_secret'], 'uat');
+        //     $finalDocument = [$document->toArray()];
+        //     $documentSubmit = $invoice->submitDocument($finalDocument);
+        //     echo $documentSubmit->acceptedDocuments[0]->uuid . '-' . $documentSubmit->acceptedDocuments[0]->longId . '-' . $documentSubmit->acceptedDocuments[0]->internalId;
+        // }
     }
 }

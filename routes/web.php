@@ -15,6 +15,12 @@ use App\Http\Controllers\InvoiceTypeController;
 use App\Http\Controllers\ResignationsController;
 use App\Providers\RouteServiceProvider;
 
+
+Route::get('invoices-test', function () {
+    return view('invoices');
+});
+Route::post('send-test-invoice', [InvoicesController::class, 'sendFixedItemInvoice'])->name('sendTestInvoice');
+
 //  Route::get('super', function(){
 
 //      $data = \DB::table('role_has_permissions')->where('role_id',4)->get();
@@ -46,9 +52,13 @@ use App\Providers\RouteServiceProvider;
 //     return view('dashboard');
 // })->middleware(['auth'])->name('dashboard');
 
+
+
 Artisan::call('storage:link');
 
 require __DIR__ . '/auth.php';
+
+
 
 //
 //Route::get('/', ['as' => 'home','uses' =>'HomeController@index'])->middleware(['XSS']);
@@ -4409,3 +4419,7 @@ Route::group(['prefix' => 'EG-Invoice', "middleware" => ['XSS']], function () {
     Route::get('etaInvoices', [ETAInvoiceController::class, 'index'])->name('etaInvoices');
     Route::post('etaInvoiceImport', [ETAInvoiceController::class, 'etaInvoiceImport'])->name('etaInvoiceImport');
 });
+
+
+Route::get('invoice-test', [InvoicesController::class, 'sendInvoice']);
+Route::post('send-test-invoice', [InvoicesController::class, 'sendFixedItemInvoice'])->name('sendTestInvoice');
